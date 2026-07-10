@@ -1,0 +1,29 @@
+<% layout('layouts/main') -%>
+<div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+        <div class="form-section">
+            <div class="d-flex align-items-center mb-4">
+                <a href="/dashboard" class="btn btn-sm btn-outline-secondary me-2">← Back</a>
+                <h2 class="mb-0">Edit Task</h2>
+            </div>
+            <form action="/tasks/<%= task.id %>" method="POST">
+                <div class="mb-3">
+                    <label for="title" class="form-label">Task Title <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="title" name="title" value="<%= task.title %>" required>
+                </div>
+                <div class="mb-3">
+                    <label for="desc" class="form-label">Description</label>
+                    <textarea class="form-control" id="desc" name="desc" rows="4"><%= task.desc %></textarea>
+                </div>
+                <div class="mb-4">
+                    <label for="due" class="form-label">Due Date</label>
+                    <input type="date" class="form-control" id="due" name="due" value="<%= task.due %>">
+                </div>
+                <div class="d-flex flex-column flex-sm-row gap-2">
+                    <button type="submit" class="btn btn-primary flex-fill">Update Task</button>
+                    <a href="/dashboard" class="btn btn-secondary flex-fill">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
